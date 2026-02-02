@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fu Yu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        
+        header {
+            text-align: center;
+            padding-bottom: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .name {
+            font-size: 2.5em;
+            font-weight: 400;
+            color: #000;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: normal;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+            color: #444;
+        }
+        
+        section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000;
+        }
+        
+        h3 {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #222;
+            margin: 25px 0 10px 0;
+        }
+        
+        .project-item {
+            margin-bottom: 30px;
+        }
+        
+        .duration {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #444;
+            line-height: 1.7;
+        }
+        
+        .education-item {
+            margin-bottom: 30px;
+        }
+        
+        .institution {
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 5px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill {
+            padding: 3px 8px;
+            background: #f5f5f5;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .contact-info {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="name">Fu Yu</div>
+        <div class="tagline">Expand my comfort zone, not to jump out of that.</div>
+        
+        <div class="contact-info">
+            <div>Beijing University of Technology</div>
+            <div><a href="mailto:isfuyu010@gmail.com">isfuyu010@gmail.com</a></div>
+            <div><a href="https://github.com/StephenCurry010" target="_blank">GitHub</a></div>
+            <div><a href="https://orcid.org/0009-0004-0233-7472" target="_blank">ORCID</a></div>
+            <div><a href="https://openreview.net/profile?id=%7EYu_Fu12" target="_blank">OpenReview</a></div>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am a junior undergraduate student majoring in Computer Science and Technology at Beijing University of Technology (BJUT). My research focuses on Multimodal Learning, Large Language Model Security, and Reinforcement Learning.</p>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        
+        <div class="education-item">
+            <div class="institution">Beijing University of Technology (BJUT)</div>
+            <div class="duration">Sept 2023 – June 2027 (Expected)</div>
+            <p>Bachelor of Engineering in Computer Science and Technology</p>
+            <p>GPA: 4.00/4.00 | Rank: 4/60</p>
+            <p>Key Coursework: Pattern Recognition (97), Data Structures (98), Algorithms Design and Analysis (97)</p>
+        </div>
+    </section>
+
+    <section id="research">
+        <h2>Research Interests</h2>
+        <p>LLM Security & Red-teaming, Multimodal Perception, Reinforcement Learning</p>
+    </section>
+
+    <section id="projects">
+        <h2>Selected Projects</h2>
+        
+        <div class="project-item">
+            <h3>Large Language Model Security & Red-teaming</h3>
+            <div class="duration">Ongoing Research</div>
+            <p>Investigating LLM vulnerabilities under distribution shifts and designing adaptive adversarial prompting techniques.</p>
+            <p>Drafting research for submission to top-tier AI conferences (IJCAI/AAAI).</p>
+        </div>
+        
+        <div class="project-item">
+            <h3>Vision-based Tactile Perception via Multimodal Learning</h3>
+            <div class="duration">Dec 2024 – June 2025 | Advisor: Prof. Jinduo Liu</div>
+            <p>Developed VidTouch, a multimodal framework for tactile sensor image recognition.</p>
+            <p>Proposed a lightweight MLP-based fusion module, achieving a 52% accuracy improvement over baseline methods. (Paper Under Review)</p>
+        </div>
+        
+        <div class="project-item">
+            <h3>Road Ice Detection System based on PINN</h3>
+            <div class="duration">May 2024 – Oct 2024 | Advisor: Dr. Heng Deng</div>
+            <p>Developed a road ice detection system using Physics-Informed Neural Networks (PINN).</p>
+            <p>Obtained Software Copyright Registration for "Ice Cloud Alert" road ice warning software.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+            <span class="skill">Python</span>
+            <span class="skill">C/C++</span>
+            <span class="skill">Java</span>
+            <span class="skill">MATLAB</span>
+            <span class="skill">PyTorch</span>
+            <span class="skill">TensorFlow</span>
+            <span class="skill">Linux</span>
+            <span class="skill">Git</span>
+            <span class="skill">Docker</span>
+            <span class="skill">LaTeX</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Fu Yu</p>
+        <p>Last updated: February 2024</p>
+    </footer>
+
+    <script>
+        // 自动更新年份
+        document.querySelector('footer p:first-child').innerHTML = 
+            `© ${new Date().getFullYear()} Fu Yu`;
+    </script>
+</body>
+</html>
