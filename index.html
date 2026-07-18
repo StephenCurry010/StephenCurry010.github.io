@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yu Fu - Personal Homepage</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+.navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); z-index: 1000; padding: 0 40px; }
+.nav-container { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav-brand { font-size: 1.4em; font-weight: 600; color: #667eea; letter-spacing: -0.5px; }
+.nav-tabs { display: flex; gap: 8px; }
+.nav-tab { padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.9em; font-weight: 500; color: #555; transition: all 0.3s ease; border: none; background: transparent; }
+.nav-tab:hover { background: rgba(102,126,234,0.1); color: #667eea; transform: translateY(-2px); }
+.nav-tab.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+.main-content { padding-top: 80px; max-width: 1100px; margin: 0 auto; padding-left: 20px; padding-right: 20px; padding-bottom: 60px; }
+.tab-panel { display: none; animation: fadeInUp 0.6s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-card { background: white; border-radius: 24px; padding: 60px; margin-top: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 50px; animation: fadeInUp 0.8s ease; }
+.hero-photo { width: 200px; height: 250px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: float 4s ease-in-out infinite; flex-shrink: 0; }
+.hero-info h1 { font-size: 3em; font-weight: 600; color: #1a1a2e; margin-bottom: 10px; letter-spacing: -1px; }
+.hero-tagline { font-size: 1.2em; color: #667eea; font-style: italic; margin-bottom: 25px; }
+.hero-desc { font-size: 1em; color: #555; line-height: 1.8; margin-bottom: 25px; }
+.hero-links { display: flex; gap: 15px; flex-wrap: wrap; }
+.hero-link { padding: 10px 24px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 25px; font-size: 0.9em; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102,126,234,0.3); }
+.hero-link:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(102,126,234,0.5); }
+.card { background: white; border-radius: 20px; padding: 40px; margin-bottom: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.15); }
+.card h2 { font-size: 1.5em; color: #1a1a2e; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 3px solid #667eea; display: inline-block; }
+.card h3 { font-size: 1.15em; color: #333; margin: 20px 0 10px 0; }
+.card p, .card li { color: #555; line-height: 1.8; margin-bottom: 10px; }
+.duration { color: #667eea; font-size: 0.9em; font-weight: 500; margin-bottom: 8px; }
+.institution { font-size: 1.1em; font-weight: 600; color: #1a1a2e; margin-bottom: 5px; }
+.highlight-text { color: #667eea; font-weight: 600; }
+.awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.award-card { background: linear-gradient(135deg, #f5f7fa, #e4e8ec); border-radius: 16px; padding: 25px; transition: all 0.3s ease; border-left: 4px solid #667eea; }
+.award-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+.award-card-title { font-weight: 600; color: #1a1a2e; margin-bottom: 8px; font-size: 0.95em; }
+.award-card-detail { color: #667eea; font-size: 0.85em; font-weight: 500; }
+.skills-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+.skill-tag { padding: 8px 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 20px; font-size: 0.9em; font-weight: 500; transition: all 0.3s ease; cursor: default; }
+.skill-tag:hover { transform: scale(1.1); box-shadow: 0 5px 20px rgba(102,126,234,0.4); }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.contact-item { background: linear-gradient(135deg, #f5f7fa, #e4e8ec); border-radius: 16px; padding: 30px; text-align: center; transition: all 0.3s ease; text-decoration: none; color: inherit; }
+.contact-item:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+.contact-icon { font-size: 2em; margin-bottom: 12px; }
+.contact-label { font-weight: 600; color: #1a1a2e; margin-bottom: 5px; }
+.contact-value { color: #667eea; font-size: 0.9em; }
+.pub-list { display: flex; flex-direction: column; gap: 30px; }
+.pub-item { background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s ease; display: flex; gap: 30px; align-items: flex-start; }
+.pub-item:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.15); }
+.pub-thumb { width: 260px; height: 160px; object-fit: contain; border-radius: 12px; background: #f8f9fa; flex-shrink: 0; padding: 8px; transition: transform 0.3s ease; }
+.pub-item:hover .pub-thumb { transform: scale(1.03); }
+.pub-content { flex: 1; }
+.pub-title { font-size: 1.25em; font-weight: 600; color: #1a1a2e; margin-bottom: 10px; line-height: 1.4; }
+.pub-authors { color: #666; font-size: 0.95em; margin-bottom: 10px; }
+.pub-meta { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.pub-badge { padding: 4px 12px; border-radius: 12px; font-size: 0.8em; font-weight: 600; }
+.badge-conf { background: #e8f0fe; color: #1967d2; }
+.badge-status { background: #fce8e6; color: #c5221f; }
+.badge-accepted { background: #e6f4ea; color: #1e8e3e; }
+.pub-desc { color: #555; line-height: 1.7; font-size: 0.95em; }
+footer { text-align: center; padding: 40px; color: rgba(255,255,255,0.8); font-size: 0.9em; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.5); }
+@media (max-width: 768px) { .nav-tabs { display: none; } .hero-card { flex-direction: column; text-align: center; padding: 30px; } .hero-photo { width: 150px; height: 190px; } .hero-info h1 { font-size: 2em; } .pub-item { flex-direction: column; } .pub-thumb { width: 100%; height: auto; max-height: 200px; } }
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-container"><div class="nav-brand">Yu Fu</div><div class="nav-tabs"><button class="nav-tab active" data-tab="home">Home</button><button class="nav-tab" data-tab="about">About</button><button class="nav-tab" data-tab="education">Education</button><button class="nav-tab" data-tab="publications">Publications</button><button class="nav-tab" data-tab="awards">Awards</button><button class="nav-tab" data-tab="contact">Contact</button></div></div></nav>
+<div class="main-content">
+<div class="tab-panel active" id="home">
+<div class="hero-card">
+<img src="photo.jpg" alt="Yu Fu" class="hero-photo">
+<div class="hero-info">
+<h1>Yu Fu</h1>
+<div class="hero-tagline">Expand my comfort zone, not to jump out of that.</div>
+<p class="hero-desc">Undergraduate Student @ Beijing University of Technology<br>Researcher in Multimodal Learning, LLM Security &amp; Reinforcement Learning<br>GPA: 93.6/100 | Rank: 4/61 (Top 7%)</p>
+<div class="hero-links"><a href="mailto:isfuyu010@gmail.com" class="hero-link">Email</a><a href="https://github.com/StephenCurry010" target="_blank" class="hero-link">GitHub</a><a href="https://orcid.org/0009-0004-0233-7472" target="_blank" class="hero-link">ORCID</a><a href="https://openreview.net/profile?id=%7EYu_Fu12" target="_blank" class="hero-link">OpenReview</a></div>
+</div>
+</div>
+</div>
+<div class="tab-panel" id="about">
+<div class="card"><h2>About Me</h2><p>I am a junior undergraduate student majoring in <strong>Computer Science and Technology</strong> at Beijing University of Technology (BJUT), a Project 211 university in China.</p><p>My research focuses on three areas:</p><ul style="margin-left: 20px; color: #555;"><li><strong>Multimodal Learning</strong> - Vision-based tactile perception and cross-modal fusion</li><li><strong>LLM Security &amp; Red-teaming</strong> - Safety evaluation and adversarial robustness of large language models</li><li><strong>Reinforcement Learning</strong> - Efficient exploration and decision-making strategies</li></ul><p style="margin-top: 15px;">I am passionate about pushing the boundaries of AI safety and multimodal perception, with a strong foundation in both theoretical research and practical engineering.</p></div>
+<div class="card"><h2>Language Proficiency</h2><p><strong>CET-4:</strong> 624 | <strong>CET-6:</strong> 582 (Excellent Oral Grade)</p></div>
+<div class="card"><h2>Skills</h2><div class="skills-container"><span class="skill-tag">Python</span><span class="skill-tag">C/C++</span><span class="skill-tag">MATLAB</span><span class="skill-tag">LaTeX</span><span class="skill-tag">Git</span><span class="skill-tag">Linux</span><span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Docker</span></div></div>
+</div>
+<div class="tab-panel" id="education">
+<div class="card"><h2>Education</h2><div class="institution">Beijing University of Technology (BJUT) - 211 Project University</div><div class="duration">Sept 2023 - June 2027 (Expected)</div><p>Bachelor of Engineering in <strong>Computer Science and Technology</strong>, College of Computer Science</p><p><span class="highlight-text">GPA: 93.6/100</span> | <span class="highlight-text">Rank: 4/61 (Top 7%)</span></p></div>
+<div class="card"><h2>Key Coursework</h2><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;"><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Computer Architecture II</div><div style="color: #667eea; font-weight: 600;">99</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Pattern Recognition</div><div style="color: #667eea; font-weight: 600;">98</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Digital Image Processing</div><div style="color: #667eea; font-weight: 600;">98</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Algorithms Design</div><div style="color: #667eea; font-weight: 600;">97</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">OOP</div><div style="color: #667eea; font-weight: 600;">96</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Computer Graphics</div><div style="color: #667eea; font-weight: 600;">95</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Probability &amp; Statistics</div><div style="color: #667eea; font-weight: 600;">95</div></div><div style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;"><div style="font-weight: 600; color: #1a1a2e;">Computer Networks</div><div style="color: #667eea; font-weight: 600;">94</div></div></div></div>
+</div>
+<div class="tab-panel" id="publications">
+<div class="card"><h2>Publications</h2><div class="pub-list"><div class="pub-item"><img src="ijcai_fig.png" alt="BEACON" class="pub-thumb"><div class="pub-content"><div class="pub-title">BEACON: Budget-Efficient Discovery of Policy Violations in LLMs via Cognitive-Guided Monte Carlo Tree Search</div><div class="pub-authors">Yu Fu et al.</div><div class="pub-meta"><span class="pub-badge badge-conf">IJCAI 2026</span><span class="pub-badge badge-accepted">Accepted</span></div><div class="pub-desc">We reframe LLM safety evaluation as budget-constrained failure discovery. Our cognitive-guided MCTS achieves high ASR across frontier LLMs, discovering failures significantly faster than the strongest baseline.</div></div></div><div class="pub-item"><img src="acmmm_fig.png" alt="VidTouch" class="pub-thumb"><div class="pub-content"><div class="pub-title">VidTouch: A Multimodal Benchmark Dataset for Dynamic Visuo-Tactile Fabric Recognition</div><div class="pub-authors">Yu Fu et al.</div><div class="pub-meta"><span class="pub-badge badge-conf">ACM MM 2026</span><span class="pub-badge badge-status">Under Review</span></div><div class="pub-desc">The first dynamic multimodal benchmark for fabric recognition with 145 categories. Our X3D + EfficientNet + MLP fusion achieves strong in-category accuracy, revealing zero-shot generalization as an open challenge. Code and dataset have been open-sourced.</div></div></div></div></div>
+<div class="card"><h2>Research Projects</h2><div class="pub-item"><img src="acmmm_data.png" alt="VidTouch Dataset" class="pub-thumb"><div class="pub-content"><div class="pub-title">National Undergraduate Innovation and Entrepreneurship Training Program</div><div class="pub-authors">Oct 2024 - May 2025 | Advisor: Prof. Jinduo Liu</div><div class="pub-desc">Served as core algorithm researcher. Developed VidTouch, a multimodal framework for tactile sensor image recognition. Proposed a lightweight MLP-based fusion module. Dataset paper under review. Code and dataset have been open-sourced.</div></div></div><div class="pub-item"><div class="pub-content"><div class="pub-title">"Ice Cloud Alert" - Road Ice Detection System based on PINN</div><div class="pub-authors">May 2024 - Oct 2024 | Advisor: Dr. Heng Deng</div><div class="pub-desc">Developed a road ice detection system using Physics-Informed Neural Networks (PINN). Served as core developer. Won <span class="highlight-text">Beijing Second Prize at ICAN Competition</span>. Obtained Software Copyright Registration: "Ice Cloud Alert" Road Ice Warning Software V1.0 (Registration No.: 2024SR1282206).</div></div></div></div>
+</div>
+<div class="tab-panel" id="awards">
+<div class="card"><h2>Honors &amp; Awards</h2><div class="awards-grid"><div class="award-card"><div class="award-card-title">First Prize, China University Computer Games Competition</div><div class="award-card-detail">Aug 2025</div></div><div class="award-card"><div class="award-card-title">Second Prize, RoboCup Robot World Cup China Open</div><div class="award-card-detail">Oct 2025</div></div><div class="award-card"><div class="award-card-title">First Prize (Beijing), Engineering Innovation Competition</div><div class="award-card-detail">Mar 2025</div></div><div class="award-card"><div class="award-card-title">Learning Excellence Award (twice)</div><div class="award-card-detail">2024, 2025</div></div><div class="award-card"><div class="award-card-title">CCF CSP - Score: 200 (Top 20%)</div><div class="award-card-detail">May 2026</div></div><div class="award-card"><div class="award-card-title">Third Prize, 9th NAEV Academic English Vocabulary</div><div class="award-card-detail">Jun 2024</div></div></div></div>
+</div>
+<div class="tab-panel" id="contact">
+<div class="card"><h2>Get In Touch</h2><div class="contact-grid"><a href="mailto:isfuyu010@gmail.com" class="contact-item"><div class="contact-icon">&#9993;</div><div class="contact-label">Email</div><div class="contact-value">isfuyu010@gmail.com</div></a><a href="https://github.com/StephenCurry010" target="_blank" class="contact-item"><div class="contact-icon">&#9829;</div><div class="contact-label">GitHub</div><div class="contact-value">StephenCurry010</div></a><a href="https://orcid.org/0009-0004-0233-7472" target="_blank" class="contact-item"><div class="contact-icon">&#9670;</div><div class="contact-label">ORCID</div><div class="contact-value">0009-0004-0233-7472</div></a><a href="https://openreview.net/profile?id=%7EYu_Fu12" target="_blank" class="contact-item"><div class="contact-icon">&#9733;</div><div class="contact-label">OpenReview</div><div class="contact-value">Yu Fu</div></a></div></div>
+</div>
+</div>
+<footer><p>&copy; <span id="year"></span> Yu Fu. All rights reserved.</p></footer>
+<script>
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
